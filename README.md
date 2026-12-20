@@ -1,7 +1,9 @@
 # Ansible LAMP stack
 
 ## Pre-install
-- set `ansible_ssh_pass` in `hosts.ini` if you don't have ssh keys authentication setup (`sshpass` is required as well)
+- Ansible connects as `ansible_user` (default `martin`, SSH key) and uses passwordless sudo (`ansible_become=true`) in `hosts.ini`
+- on a fresh server where only root exists yet, set `ansible_user=root` for the first (bootstrap) run
+- set `ansible_ssh_pass` in `hosts.ini` only if you don't have SSH key authentication (`sshpass` is required as well)
 
 ## Installation
 - install ansible

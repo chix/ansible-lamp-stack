@@ -20,8 +20,10 @@
           backup=yes
     notify:
       - update timezone
+  - name: Install gnupg (needed to add apt repositories)
+    apt: name=gnupg state=present update_cache=yes
   - name: add backports repository
-    apt_repository: repo='deb http://ftp.cz.debian.org/debian bookworm-backports main contrib non-free' state=present update_cache=yes
+    apt_repository: repo='deb http://ftp.cz.debian.org/debian {{ ansible_distribution_release }}-backports main contrib non-free' state=present update_cache=yes
   - name: Update repo cache
     apt: update_cache=yes
   - name: Install default tools
@@ -36,6 +38,7 @@
         - tig
         - ncdu
         - zip
+        - cron
       state: present
       update_cache: yes
   - name: Add default user
